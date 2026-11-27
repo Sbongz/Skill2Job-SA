@@ -380,7 +380,11 @@ style="display:inline-block;padding:12px 20px;background:#0b6bcb;color:white;tex
     window.open("https://docs.google.com/forms/d/e/1FAIpQLScs0Tauq3Fl1ylceLcI9SlIkKXLOHxt4DLfVfd_-HESrP9skQ/viewform", "_blank");
     return;
   }
-
+if (role === "worker") {
+  closeDialogs();
+  window.open("https://docs.google.com/forms/d/e/1FAIpQLSfqCJwPwKvUhn0Xf54q5sBFHO7jPHzUGXrhtu0x0OKLYQldpA/viewform", "_blank");
+  return;
+}
   selectedRole = role;
       closeDialogs();
       document.getElementById("formTitle").textContent =
