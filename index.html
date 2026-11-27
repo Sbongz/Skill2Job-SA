@@ -375,7 +375,13 @@ style="display:inline-block;padding:12px 20px;background:#0b6bcb;color:white;tex
     }
 
     function chooseRole(role) {
-      selectedRole = role;
+  if (role === "employer") {
+    closeDialogs();
+    window.open("https://docs.google.com/forms/d/e/1FAIpQLScs0Tauq3Fl1ylceLcI9SlIkKXLOHxt4DLfVfd_-HESrP9skQ/viewform", "_blank");
+    return;
+  }
+
+  selectedRole = role;
       closeDialogs();
       document.getElementById("formTitle").textContent =
         role === "worker" ? "Create your worker profile" : "Register as an employer";
