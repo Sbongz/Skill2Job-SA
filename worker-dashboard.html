@@ -5,226 +5,410 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Worker Dashboard | Skill2Job SA</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #172b4d;
-}
-
-header {
-  background: #092c59;
-  color: white;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-}
-
-.logo span {
-  color: #58a6ff;
-}
-
-header a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 30px auto;
-}
-
-.welcome {
-  background: linear-gradient(120deg, #0755a5, #1687e8);
-  color: white;
-  padding: 32px;
-  border-radius: 16px;
-  margin-bottom: 25px;
-}
-
-.welcome h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.welcome p {
-  line-height: 1.6;
-}
-
-.section {
-  background: white;
-  padding: 24px;
-  border-radius: 14px;
-  margin-bottom: 22px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-}
-
-.section h2 {
-  color: #092c59;
-  margin-bottom: 12px;
-  font-size: 20px;
-}
-
-.section p {
-  color: #53657c;
-  line-height: 1.6;
-  margin-bottom: 14px;
-}
-
-.button {
-  display: inline-block;
-  background: #0875df;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  margin: 5px 5px 5px 0;
-}
-
-.button:hover {
-  background: #055bb0;
-}
-
-.button.secondary {
-  background: #e8f2ff;
-  color: #0755a5;
-}
-
-.empty {
-  background: #f3f7fc;
-  border: 1px dashed #b7c9df;
-  padding: 20px;
-  border-radius: 10px;
-  color: #53657c;
-  line-height: 1.6;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #68788e;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 16px 5%;
-  }
-
-  .container {
-    width: 92%;
-    margin-top: 20px;
-  }
-
-  .welcome {
-    padding: 24px 20px;
-  }
-
-  .welcome h1 {
-    font-size: 24px;
-  }
-
-  .section {
-    padding: 19px;
-  }
-
-  .button {
-    display: block;
-    text-align: center;
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#092c59;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#58a6ff}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.logout{background:#e8f2ff;color:#0755a5;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}
+.container{width:92%;max-width:1100px;margin:25px auto}
+.welcome{background:linear-gradient(120deg,#0755a5,#1687e8);color:white;padding:30px;border-radius:16px;margin-bottom:22px}
+.welcome h1{font-size:27px;margin-bottom:10px}
+.welcome p{line-height:1.6}
+.email{font-size:14px;margin-top:12px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:white;padding:19px;border-radius:12px;box-shadow:0 3px 12px #00000009}
+.stat strong{display:block;font-size:27px;color:#0875df;margin-bottom:5px}
+.stat span{font-size:13px;color:#63748a}
+.section{background:white;padding:23px;border-radius:14px;margin-bottom:20px;box-shadow:0 3px 12px #00000009}
+.section h2{font-size:20px;color:#092c59;margin-bottom:10px}
+.intro{color:#64748b;line-height:1.5;margin-bottom:17px}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
+input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172b4d}
+textarea{min-height:95px;resize:vertical}
+.primary,.apply{background:#0875df;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin-top:16px}
+.primary:hover,.apply:hover{background:#055bb0}
+.message{margin-top:13px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.muted{color:#64748b}
+.job-card,.application-card{border:1px solid #e1e8f0;border-radius:11px;padding:17px;margin-top:13px}
+.job-card h3,.application-card h3{color:#092c59;margin-bottom:8px;font-size:18px}
+.job-card p,.application-card p{color:#53657c;line-height:1.5;margin:7px 0;overflow-wrap:anywhere}
+.job-meta{font-size:13px;color:#64748b}
+.empty{background:#f3f7fc;border:1px dashed #b7c9df;padding:19px;border-radius:10px;color:#53657c;line-height:1.5;margin-top:12px}
+.tag{display:inline-block;background:#e8f2ff;color:#0755a5;padding:5px 9px;border-radius:20px;font-size:12px;margin-top:6px}
+footer{text-align:center;color:#68788e;padding:25px;font-size:13px}
+#dashboard{display:none}
+#loading{text-align:center;padding:60px 15px;color:#53657c}
+a{color:#0755a5}
+@media(max-width:600px){
+ .container{width:93%;margin-top:18px}
+ .welcome{padding:23px 19px}
+ .welcome h1{font-size:24px}
+ .section{padding:18px}
+ .stats{gap:10px}
+ .stat{padding:14px}
+ .primary,.apply{width:100%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">Skill2Job <span>SA</span></div>
-  <a href="index.html">Back to Homepage</a>
+  <button class="logout" id="logout">Log Out</button>
 </header>
 
-<main class="container">
+<div id="loading">Checking your account...</div>
+
+<main class="container" id="dashboard">
 
   <section class="welcome">
-    <h1>Worker Dashboard</h1>
-    <p>
-      Welcome to Skill2Job SA. Your skills can open doors
-      to new opportunities. Register your skills and
-      check this page for approved job opportunities.
-    </p>
+    <h1>Welcome to Your Worker Dashboard!</h1>
+    <p>Your skills. Your opportunity. Manage your profile, discover approved vacancies and apply for jobs.</p>
+    <div class="email">Signed in as: <strong id="workerEmail"></strong></div>
   </section>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="jobCount">0</strong>
+      <span>Approved vacancies</span>
+    </div>
+    <div class="stat">
+      <strong id="applicationCount">0</strong>
+      <span>My applications</span>
+    </div>
+  </div>
 
   <section class="section">
     <h2>My Worker Profile</h2>
-    <p>
-      Register your details, location, skills and work
-      experience so that your information can be reviewed.
-    </p>
-    <a class="button"
-       href="https://docs.google.com/forms/d/e/1FAIpQLSfqCJwPwKvUhn0Xf54q5sBFHO7jPHzUGXrhtu0x0OKLYQldpA/viewform"
-       target="_blank" rel="noopener">
-       Register My Skills
-    </a>
+    <p class="intro">Keep your details and skills up to date so employers can understand your experience.</p>
+
+    <form id="profileForm">
+      <label for="fullName">Full Name</label>
+      <input id="fullName" type="text" maxlength="100" required placeholder="Enter your full name">
+
+      <label for="town">Town or City</label>
+      <input id="town" type="text" maxlength="100" required placeholder="Where are you based?">
+
+      <label for="skills">My Skills</label>
+      <textarea id="skills" maxlength="1500" required placeholder="List your skills"></textarea>
+
+      <label for="experience">Work Experience</label>
+      <textarea id="experience" maxlength="3000" placeholder="Describe your work experience"></textarea>
+
+      <button class="primary" type="submit" id="saveProfile">Save My Profile</button>
+      <div class="message" id="profileMessage" role="status"></div>
+    </form>
   </section>
 
   <section class="section">
     <h2>Find Job Opportunities</h2>
-    <p>
-      Only approved vacancies should be published here.
-      Check back for opportunities.
-    </p>
-    <div class="empty">
-      No approved vacancies are currently displayed.
-      New opportunities will appear here when the job
-      listing system is connected.
+    <p class="intro">Browse vacancies that have been reviewed and approved by Skill2Job SA.</p>
+    <div id="jobsList">
+      <div class="empty">Loading approved vacancies...</div>
     </div>
+    <div class="message" id="jobsMessage" role="status"></div>
   </section>
 
   <section class="section">
     <h2>My Applications</h2>
-    <div class="empty">
-      Online application tracking is not available yet.
-      Please follow the application instructions provided
-      with each approved vacancy when they become available.
+    <p class="intro">Keep track of the jobs you have applied for and their application statuses.</p>
+    <div id="applicationsList">
+      <div class="empty">Loading your applications...</div>
     </div>
+    <div class="message" id="applicationsMessage" role="status"></div>
   </section>
 
   <section class="section">
-    <h2>For Employers</h2>
-    <p>
-      Do you know an employer looking for skilled workers?
-      They can submit a vacancy for review.
-    </p>
-    <a class="button secondary"
-       href="https://docs.google.com/forms/d/e/1FAIpQLScs0Tauq3Fl1ylceLcI9SlIkKXLOHxt4DLfVfd_-HESrP9skQ/viewform"
-       target="_blank" rel="noopener">
-       Post a Job
-    </a>
+    <h2>Need Help?</h2>
+    <p class="intro">Return to the main Skill2Job SA website for more information.</p>
+    <a href="index.html">Back to Homepage</a>
   </section>
 
 </main>
 
-<footer>
-  Skill2Job SA · Your Skills. Your Opportunity.
-</footer>
+<footer>Skill2Job SA · Your Skills. Your Opportunity.</footer>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const loading = document.getElementById("loading");
+const dashboard = document.getElementById("dashboard");
+const workerEmail = document.getElementById("workerEmail");
+
+const profileForm = document.getElementById("profileForm");
+const profileMessage = document.getElementById("profileMessage");
+const jobsList = document.getElementById("jobsList");
+const jobsMessage = document.getElementById("jobsMessage");
+const applicationsList = document.getElementById("applicationsList");
+const applicationsMessage = document.getElementById("applicationsMessage");
+
+let currentUser = null;
+let approvedJobs = [];
+let myApplications = [];
+
+function showMessage(element, message) {
+  element.textContent = message;
+}
+
+function makeElement(tag, className, content) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content !== undefined) element.textContent = content;
+  return element;
+}
+
+function friendlyError(error) {
+  if (error.code === "permission-denied") {
+    return "Access is not configured yet. Please check the Firebase security rules.";
+  }
+  if (error.code === "unavailable") {
+    return "Connection problem. Please check your internet and try again.";
+  }
+  return "Something went wrong. Please try again.";
+}
+
+async function loadProfile() {
+  const profileRef = doc(db, "workers", currentUser.uid);
+  const profileSnap = await getDoc(profileRef);
+
+  if (profileSnap.exists()) {
+    const profile = profileSnap.data();
+    document.getElementById("fullName").value = profile.fullName || "";
+    document.getElementById("town").value = profile.town || "";
+    document.getElementById("skills").value = profile.skills || "";
+    document.getElementById("experience").value = profile.experience || "";
+  }
+}
+
+profileForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const saveButton = document.getElementById("saveProfile");
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+  showMessage(profileMessage, "");
+
+  try {
+    const profile = {
+      fullName: document.getElementById("fullName").value.trim(),
+      town: document.getElementById("town").value.trim(),
+      skills: document.getElementById("skills").value.trim(),
+      experience: document.getElementById("experience").value.trim(),
+      email: currentUser.email || "",
+      updatedAt: serverTimestamp()
+    };
+
+    await setDoc(doc(db, "workers", currentUser.uid), profile, { merge: true });
+    showMessage(profileMessage, "Your worker profile has been saved successfully.");
+  } catch (error) {
+    showMessage(profileMessage, friendlyError(error));
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "Save My Profile";
+  }
+});
+
+function renderJobs() {
+  jobsList.replaceChildren();
+  document.getElementById("jobCount").textContent = approvedJobs.length;
+
+  if (approvedJobs.length === 0) {
+    jobsList.append(makeElement(
+      "div",
+      "empty",
+      "There are no approved vacancies available right now. Please check again later."
+    ));
+    return;
+  }
+
+  approvedJobs.forEach((job) => {
+    const card = makeElement("article", "job-card");
+    card.append(makeElement("h3", "", job.title || "Job Opportunity"));
+    card.append(makeElement("p", "", "Employer: " + (job.company || "Not specified")));
+    card.append(makeElement("p", "job-meta", "Location: " + (job.location || "Not specified")));
+
+    if (job.description) {
+      card.append(makeElement("p", "", job.description));
+    }
+
+    if (job.requirements) {
+      card.append(makeElement("p", "", "Requirements: " + job.requirements));
+    }
+
+    const button = makeElement("button", "apply", "Apply for This Job");
+    button.type = "button";
+    button.addEventListener("click", () => applyForJob(job.id, button));
+    card.append(button);
+    jobsList.append(card);
+  });
+}
+
+async function loadJobs() {
+  try {
+    const jobsQuery = query(
+      collection(db, "jobs"),
+      where("status", "==", "approved")
+    );
+
+    const snapshot = await getDocs(jobsQuery);
+
+    approvedJobs = snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data()
+    }));
+
+    renderJobs();
+    showMessage(jobsMessage, "");
+  } catch (error) {
+    showMessage(jobsMessage, friendlyError(error));
+    jobsList.replaceChildren(makeElement(
+      "div",
+      "empty",
+      "Vacancies could not be loaded. Please try again later."
+    ));
+  }
+}
+
+async function applyForJob(jobId, button) {
+  const job = approvedJobs.find((item) => item.id === jobId);
+  if (!job) return;
+
+  if (!document.getElementById("fullName").value.trim()) {
+    showMessage(profileMessage, "Please complete and save your worker profile before applying.");
+    document.getElementById("fullName").focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const existing = myApplications.some((application) =>
+      application.jobId === jobId
+    );
+
+    if (existing) {
+      showMessage(jobsMessage, "You have already applied for this vacancy.");
+      return;
+    }
+
+    await addDoc(collection(db, "applications"), {
+      workerUid: currentUser.uid,
+      workerEmail: currentUser.email || "",
+      jobId: job.id,
+      jobTitle: job.title || "Job Opportunity",
+      company: job.company || "",
+      status: "Submitted",
+      createdAt: serverTimestamp()
+    });
+
+    showMessage(jobsMessage, "Your application has been submitted successfully.");
+    await loadApplications();
+  } catch (error) {
+    showMessage(jobsMessage, friendlyError(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "Apply for This Job";
+  }
+}
+
+function renderApplications() {
+  applicationsList.replaceChildren();
+  document.getElementById("applicationCount").textContent = myApplications.length;
+
+  if (myApplications.length === 0) {
+    applicationsList.append(makeElement(
+      "div",
+      "empty",
+      "You haven't applied for any jobs yet. Approved opportunities will appear above."
+    ));
+    return;
+  }
+
+  myApplications.forEach((application) => {
+    const card = makeElement("article", "application-card");
+    card.append(makeElement("h3", "", application.jobTitle || "Job Application"));
+    card.append(makeElement("p", "", "Employer: " + (application.company || "Not specified")));
+    card.append(makeElement("span", "tag", "Status: " + (application.status || "Submitted")));
+    applicationsList.append(card);
+  });
+}
+
+async function loadApplications() {
+  try {
+    const applicationsQuery = query(
+      collection(db, "applications"),
+      where("workerUid", "==", currentUser.uid)
+    );
+
+    const snapshot = await getDocs(applicationsQuery);
+
+    myApplications = snapshot.docs.map((document) => ({
+      id: document.id,
+      ...document.data()
+    }));
+
+    renderApplications();
+    showMessage(applicationsMessage, "");
+  } catch (error) {
+    showMessage(applicationsMessage, friendlyError(error));
+  }
+}
+
+async function loadDashboard() {
+  workerEmail.textContent = currentUser.email || "Worker account";
+
+  try {
+    await loadProfile();
+  } catch (error) {
+    showMessage(profileMessage, friendlyError(error));
+  }
+
+  await Promise.all([loadJobs(), loadApplications()]);
+  loading.style.display = "none";
+  dashboard.style.display = "block";
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("worker-login.html");
+    return;
+  }
+
+  currentUser = user;
+  await loadDashboard();
+});
+
+document.getElementById("logout").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    window.location.replace("worker-login.html");
+  } catch (error) {
+    showMessage(profileMessage, "Unable to log out. Please try again.");
+  }
+});
+</script>
 
 </body>
 </html>
