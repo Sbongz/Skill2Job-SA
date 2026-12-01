@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Login | Skill2Job SA</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b4d;
+}
+header {
+  background: #092c59;
+  color: white;
+  padding: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+header span { color: #58a6ff; }
+main {
+  width: 92%;
+  max-width: 430px;
+  margin: 45px auto;
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #00000012;
+}
+h1 { color: #092c59; font-size: 25px; }
+p { color: #63748a; line-height: 1.5; }
+label {
+  display: block;
+  margin: 17px 0 7px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #0875df;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.secondary {
+  background: #e8f2ff;
+  color: #0755a5;
+}
+#message {
+  margin-top: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+a { color: #0755a5; }
+</style>
+</head>
+<body>
+
+<header>Skill2Job <span>SA</span></header>
+
+<main>
+<h1>Worker Account</h1>
+<p>Create an account or sign in to access your worker dashboard.</p>
+
+<form id="accountForm">
+  <label for="email">Email address</label>
+  <input id="email" type="email" required autocomplete="email">
+
+  <label for="password">Password</label>
+  <input id="password" type="password" required
+         minlength="6" autocomplete="new-password">
+
+  <button type="submit" id="signup">Create Account</button>
+  <button type="button" class="secondary" id="login">
+    Already have an account? Log In
+  </button>
+  <button type="button" class="secondary" id="reset">
+    Reset Password
+  </button>
+</form>
+
+<div id="message" role="status" aria-live="polite"></div>
+<p><a href="index.html">Back to homepage</a></p>
+</main>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function friendlyError(error) {
+  const errors = {
+    "auth/email-already-in-use": "This email already has an account. Please log in.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/weak-password": "Please choose a stronger password with at least 6 characters.",
+    "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/too-many-requests": "Too many attempts. Please try again later."
+  };
+  return errors[error.code] || "Something went wrong. Please try again.";
+}
+
+document.getElementById("accountForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showMessage("Creating your account...");
+
+  try {
+    await createUserWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+    window.location.href = "worker-dashboard.html";
+  } catch (error) {
+    showMessage(friendlyError(error));
+  }
+});
+
+document.getElementById("login").addEventListener("click", async () => {
+  showMessage("Signing you in...");
+
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value.trim(), password.value
+    );
+    window.location.href = "worker-dashboard.html";
+  } catch (error) {
+    showMessage(friendlyError(error));
+  }
+});
+
+document.getElementById("reset").addEventListener("click", async () => {
+  if (!email.value.trim()) {
+    showMessage("Enter your email address first.");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email.value.trim());
+    showMessage("If an account exists for this address, a password reset email will be sent.");
+  } catch (error) {
+    showMessage(friendlyError(error));
+  }
+});
+</script>
+
+</body>
+</html>
