@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Dashboard | Skill2Job SA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b4d;
+}
+
+header {
+  background: #092c59;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #58a6ff;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #0755a5, #1687e8);
+  color: white;
+  padding: 32px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  line-height: 1.6;
+}
+
+.section {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.section h2 {
+  color: #092c59;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.section p {
+  color: #53657c;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.button {
+  display: inline-block;
+  background: #0875df;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px 5px 5px 0;
+}
+
+.button:hover {
+  background: #055bb0;
+}
+
+.button.secondary {
+  background: #e8f2ff;
+  color: #0755a5;
+}
+
+.empty {
+  background: #f3f7fc;
+  border: 1px dashed #b7c9df;
+  padding: 20px;
+  border-radius: 10px;
+  color: #53657c;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #68788e;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 16px 5%;
+  }
+
+  .container {
+    width: 92%;
+    margin-top: 20px;
+  }
+
+  .welcome {
+    padding: 24px 20px;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .section {
+    padding: 19px;
+  }
+
+  .button {
+    display: block;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Skill2Job <span>SA</span></div>
+  <a href="index.html">Back to Homepage</a>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>Worker Dashboard</h1>
+    <p>
+      Welcome to Skill2Job SA. Your skills can open doors
+      to new opportunities. Register your skills and
+      check this page for approved job opportunities.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>My Worker Profile</h2>
+    <p>
+      Register your details, location, skills and work
+      experience so that your information can be reviewed.
+    </p>
+    <a class="button"
+       href="https://docs.google.com/forms/d/e/1FAIpQLSfqCJwPwKvUhn0Xf54q5sBFHO7jPHzUGXrhtu0x0OKLYQldpA/viewform"
+       target="_blank" rel="noopener">
+       Register My Skills
+    </a>
+  </section>
+
+  <section class="section">
+    <h2>Find Job Opportunities</h2>
+    <p>
+      Only approved vacancies should be published here.
+      Check back for opportunities.
+    </p>
+    <div class="empty">
+      No approved vacancies are currently displayed.
+      New opportunities will appear here when the job
+      listing system is connected.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>My Applications</h2>
+    <div class="empty">
+      Online application tracking is not available yet.
+      Please follow the application instructions provided
+      with each approved vacancy when they become available.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>For Employers</h2>
+    <p>
+      Do you know an employer looking for skilled workers?
+      They can submit a vacancy for review.
+    </p>
+    <a class="button secondary"
+       href="https://docs.google.com/forms/d/e/1FAIpQLScs0Tauq3Fl1ylceLcI9SlIkKXLOHxt4DLfVfd_-HESrP9skQ/viewform"
+       target="_blank" rel="noopener">
+       Post a Job
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  Skill2Job SA · Your Skills. Your Opportunity.
+</footer>
+
+</body>
+</html>
